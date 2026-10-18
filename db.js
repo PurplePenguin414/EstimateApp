@@ -92,6 +92,27 @@ CREATE TABLE IF NOT EXISTS project_labor (
   FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
 );
 
+-- Leads = potential customers (not jobs/estimates). Standalone: no foreign
+-- keys to projects. Status is validated in code (routes/leads.js), not with a
+-- CHECK constraint, so the list can change later without a table rebuild.
+CREATE TABLE IF NOT EXISTS leads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  company TEXT,
+  phone TEXT,
+  email TEXT,
+  source TEXT,
+  status TEXT NOT NULL DEFAULT 'prospect',
+  last_contacted TEXT,
+  next_follow_up TEXT,
+  meeting_date TEXT,
+  meeting_time TEXT,
+  notes TEXT,
+  created_at TEXT DEFAULT (datetime('now')),
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status);
+
 CREATE INDEX IF NOT EXISTS idx_line_items_project ON project_line_items(project_id);
 CREATE INDEX IF NOT EXISTS idx_materials_project ON project_materials(project_id);
 CREATE INDEX IF NOT EXISTS idx_labor_project ON project_labor(project_id);

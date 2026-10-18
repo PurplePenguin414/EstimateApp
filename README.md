@@ -75,6 +75,10 @@ securely connect to your QuickBooks Online account.
 - **Manual projects**: you can also create a project without pulling from
   QuickBooks at all, and just use the calculator side.
 
+## Leads
+
+The **Leads** tab (next to Projects) tracks potential customers, not jobs or quotes, and is not linked to projects. Each lead has contact info, a source, a status (Prospect, Contacted, Meeting scheduled, Customer, Not interested), last contacted, next follow-up, a meeting date and time, and notes. Overdue follow-ups sort to the top and show a count badge on the tab. Data lives in the `leads` table in the same SQLite database; it is created automatically on startup and existing data is untouched. Tests: `npm test`.
+
 ## Notes
 
 - The QuickBooks API itself is free to use — Intuit doesn't charge for

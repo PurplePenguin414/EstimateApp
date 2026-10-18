@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NextWave Estimator</title>
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -19,6 +19,10 @@
   <main>
     <!-- ===== Dashboard view ===== -->
     <div id="dashboardView">
+      <div class="section-tabs">
+        <button type="button" class="section-tab active" data-section="projects">Projects</button>
+        <button type="button" class="section-tab" data-section="leads">Leads<span id="leadsBadgeProjects" class="tab-badge hidden"></span></button>
+      </div>
       <div class="toolbar">
         <h2 class="view-heading">Projects</h2>
         <div class="toolbar-actions">
@@ -32,6 +36,27 @@
       </div>
       <div id="projectList" class="project-list"></div>
       <div id="emptyState" class="empty-state hidden">No projects yet.</div>
+    </div>
+
+    <!-- ===== Leads view ===== -->
+    <div id="leadsView" class="hidden">
+      <div class="section-tabs">
+        <button type="button" class="section-tab" data-section="projects">Projects</button>
+        <button type="button" class="section-tab active" data-section="leads">Leads<span id="leadsBadgeLeads" class="tab-badge hidden"></span></button>
+      </div>
+
+      <div class="toolbar">
+        <h2 class="view-heading">Leads</h2>
+        <div class="toolbar-actions">
+          <button id="newLeadBtn" class="primary-btn">+ New Lead</button>
+        </div>
+      </div>
+      <p class="muted-text leads-intro">Potential customers: who they are, whether you've reached out, and when to follow up.</p>
+      <input type="search" id="leadSearch" class="search-input" placeholder="Search name, company, phone, email or notes">
+      <div id="leadFilters" class="lead-filters"></div>
+      <div id="leadsLoadError" class="inline-error hidden"></div>
+      <div id="leadList" class="project-list"></div>
+      <div id="leadsEmpty" class="empty-state hidden"></div>
     </div>
 
     <!-- ===== Project detail view ===== -->
@@ -238,6 +263,78 @@
     </div>
   </div>
 
+  <!-- Lead Modal (add / edit) -->
+  <div id="leadModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="closeLeadBtn" type="button">&times;</button>
+      <h2 id="leadModalTitle">New Lead</h2>
+      <form id="leadForm" class="lead-form" novalidate>
+        <div class="form-group">
+          <label for="lfName">Name</label>
+          <input type="text" id="lfName" maxlength="200" required>
+        </div>
+        <div class="form-group">
+          <label for="lfCompany">Company <span class="optional">(optional)</span></label>
+          <input type="text" id="lfCompany" maxlength="200">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lfPhone">Phone</label>
+            <input type="tel" id="lfPhone" maxlength="50">
+          </div>
+          <div class="form-group">
+            <label for="lfEmail">Email</label>
+            <input type="email" id="lfEmail" maxlength="200">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lfSource">Source</label>
+            <input type="text" id="lfSource" maxlength="100" list="leadSources" placeholder="Where did they come from?">
+            <datalist id="leadSources">
+              <option value="Referral"></option><option value="Website"></option><option value="Social media"></option>
+              <option value="Cold outreach"></option><option value="Walk-in"></option><option value="Event"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="lfStatus">Status</label>
+            <select id="lfStatus"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lfLastContacted">Last contacted</label>
+            <input type="date" id="lfLastContacted">
+          </div>
+          <div class="form-group">
+            <label for="lfFollowUp">Next follow-up</label>
+            <input type="date" id="lfFollowUp">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lfMeetingDate">Meeting date</label>
+            <input type="date" id="lfMeetingDate">
+          </div>
+          <div class="form-group">
+            <label for="lfMeetingTime">Meeting time</label>
+            <input type="time" id="lfMeetingTime">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lfNotes">Notes</label>
+          <textarea id="lfNotes" rows="4" maxlength="5000"></textarea>
+        </div>
+        <p id="leadFormError" class="inline-error hidden"></p>
+        <div class="modal-actions lead-actions">
+          <button type="button" id="leadContactedBtn" class="secondary-btn hidden">Contacted today</button>
+          <button type="button" id="leadDeleteBtn" class="danger-btn hidden">Delete</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal hidden">
     <div class="modal-content">
@@ -300,5 +397,6 @@
   </div>
 
   <script src="app.js?v=1"></script>
+  <script src="leads.js?v=1"></script>
 </body>
 </html>

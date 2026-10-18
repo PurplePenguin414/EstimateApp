@@ -163,3 +163,36 @@ main { padding: 1.25rem 1.5rem 3rem; max-width: 1000px; margin: 0 auto; }
 @media (max-width: 700px) {
   .pdf-item-row, .pdf-item-row-header { grid-template-columns: 1fr; }
 }
+
+/* ---- Section tabs (Projects / Leads) ---- */
+.section-tabs { display: flex; gap: 0.4rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.section-tab { background: none; border: none; padding: 0.65rem 1rem; cursor: pointer; color: var(--text-muted); font-size: 0.95rem; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 0.4rem; }
+.section-tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.tab-badge { background: var(--danger); color: #fff; border-radius: 999px; font-size: 0.7rem; min-width: 1.15rem; padding: 0.05rem 0.4rem; text-align: center; font-weight: 600; }
+
+/* ---- Leads ---- */
+.leads-intro { margin: 0 0 0.9rem; font-size: 0.9rem; }
+.lead-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+.lead-chip { background: var(--tab-inactive); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.82rem; cursor: pointer; }
+.lead-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lead-card { cursor: pointer; }
+.lead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+.lead-name { font-weight: 600; font-size: 1rem; }
+.lead-company { color: var(--text-muted); font-size: 0.88rem; }
+.lead-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.55rem; font-size: 0.85rem; color: var(--text-muted); }
+.lead-meta a { color: var(--accent); text-decoration: none; }
+.lead-meta .due-overdue { color: var(--danger); font-weight: 600; }
+.lead-meta .due-today { color: var(--accent); font-weight: 600; }
+.lead-status { font-size: 0.74rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--tab-inactive); color: var(--text-muted); white-space: nowrap; border: 1px solid var(--border); }
+.lead-status.s-contacted { color: var(--accent); border-color: var(--accent); }
+.lead-status.s-meeting_scheduled { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lead-status.s-customer { color: #2e8b57; border-color: #2e8b57; font-weight: 600; }
+.lead-status.s-not_interested { opacity: 0.7; }
+.lead-notes-preview { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inline-error { color: var(--danger); background: rgba(192,57,43,0.1); border-radius: 6px; padding: 0.55rem 0.75rem; font-size: 0.88rem; margin: 0.5rem 0; }
+.lead-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.lead-form select { width: 100%; padding: 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.9rem; font-family: inherit; }
+.lead-form .optional { font-size: 0.75rem; opacity: 0.8; }
+.lead-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; margin-top: 0.5rem; }
+.lead-actions .danger-btn { margin-right: auto; }
+@media (max-width: 700px) { .lead-form .form-row { grid-template-columns: 1fr; gap: 0; } }

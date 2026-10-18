@@ -4,7 +4,8 @@
   "description": "QuickBooks-connected estimating tool - splits estimates into Material Draw / Remaining Balance invoices, tracks internal cost/profit per project",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

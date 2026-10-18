@@ -402,6 +402,8 @@ app.get('/api/projects/:id/pdf/:type', requireAuth, (req, res) => {
   });
 });
 
+app.use('/api/leads', require('./routes/leads')(db));
+
 app.listen(PORT, () => {
   console.log(`NextWave Estimator running on port ${PORT}`);
   console.log(qbo.isConfigured() ? 'QuickBooks connection configured.' : 'WARNING: QuickBooks is not configured — set QB_* env vars.');
